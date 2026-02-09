@@ -1,0 +1,26 @@
+<view
+  class="audio-bar {{isPlaying ? 'playing' : ''}}"
+  bindtap="onTap"
+  style="width: {{140 + (displayDuration > 1 ? (displayDuration - 1) * 8 : 0)}}rpx; max-width: 400rpx;"
+>
+  <!-- AI 侧：声波图标在左，时长在右 -->
+  <block wx:if="{{!isUser}}">
+    <view class="wave-icon">
+      <view class="arc arc1"></view>
+      <view class="arc arc2"></view>
+      <view class="arc arc3"></view>
+    </view>
+    <text wx:if="{{displayDuration > 0}}" class="duration">{{displayDuration}}"</text>
+  </block>
+
+  <!-- 用户侧：时长在左，声波图标在右（翻转） -->
+  <block wx:else>
+    <text wx:if="{{displayDuration > 0}}" class="duration">{{displayDuration}}"</text>
+    <view class="spacer"></view>
+    <view class="wave-icon flip">
+      <view class="arc arc1"></view>
+      <view class="arc arc2"></view>
+      <view class="arc arc3"></view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "voice-btn": "/components/voice-btn/voice-btn",
+    "message-bubble": "/components/message-bubble/message-bubble"
+  },
+  "navigationBarTitleText": "AI 语音助手",
+  "navigationStyle": "default"
+}

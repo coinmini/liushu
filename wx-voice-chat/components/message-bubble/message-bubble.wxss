@@ -1,0 +1,149 @@
+.message-item {
+  padding: 16rpx 24rpx;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.user-row {
+  justify-content: flex-end;
+  padding-left: 120rpx;
+  padding-right: 0;
+}
+
+.ai-row {
+  justify-content: flex-start;
+  padding-right: 120rpx;
+  padding-left: 0;
+}
+
+/* 头像 */
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.user-avatar-box {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  background: #2d8b8b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8rpx;
+  flex-shrink: 0;
+}
+
+.avatar-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.ai-avatar-img {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+.avatar-placeholder {
+  width: 80rpx;
+  height: 80rpx;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+}
+
+.ai-row .avatar-placeholder {
+  margin-left: 0;
+  margin-right: 8rpx;
+}
+
+/* 气泡 */
+.bubble {
+  padding: 20rpx 24rpx;
+  border-radius: 8rpx;
+  position: relative;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+.bubble-text {
+  font-size: 32rpx;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.user-bubble {
+  background: #95EC69;
+}
+
+.ai-bubble {
+  background: #FFFFFF;
+}
+
+/* 气泡三角 */
+.triangle {
+  position: absolute;
+  top: 24rpx;
+  width: 0;
+  height: 0;
+  border: 12rpx solid transparent;
+}
+
+.user-triangle {
+  right: -20rpx;
+  border-left-color: #95EC69;
+  border-right: none;
+}
+
+.ai-triangle {
+  left: -20rpx;
+  border-right-color: #FFFFFF;
+  border-left: none;
+}
+
+/* 加载动画 */
+.loading-bubble {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.dot-loading {
+  display: flex;
+  gap: 8rpx;
+}
+
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #999999;
+  animation: dotBounce 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(1) { animation-delay: 0s; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.recognizing-content {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}

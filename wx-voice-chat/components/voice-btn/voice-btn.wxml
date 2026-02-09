@@ -1,0 +1,8 @@
+<view
+  class="voice-btn {{isRecording ? 'recording' : ''}} {{!enabled ? 'disabled' : ''}}"
+  catch:touchstart="onTouchStart"
+  catch:touchend="onTouchEnd"
+  catch:touchcancel="onTouchEnd"
+>
+  <text>{{isRecording ? '松开 发送' : '按住 说话'}}</text>
+</view>

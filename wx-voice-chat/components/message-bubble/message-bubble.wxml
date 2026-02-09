@@ -1,0 +1,120 @@
+<view class="message-item">
+  <!-- 语音识别中状态 -->
+  <block wx:if="{{message.isRecognizing}}">
+    <view class="msg-row user-row">
+      <view class="bubble user-bubble">
+        <view class="triangle user-triangle"></view>
+        <view class="recognizing-content">
+          <view class="dot-loading">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+          <text class="loading-text">语音识别中...</text>
+        </view>
+      </view>
+      <view class="avatar user-avatar-box">
+        <image class="avatar-icon" src="/images/icon_person.png" mode="aspectFit" />
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载状态（AI 正在思考） -->
+  <block wx:elif="{{message.isLoading}}">
+    <!-- 用户消息仍然显示 -->
+    <view wx:if="{{message.user_text}}" class="msg-row user-row">
+      <view class="bubble user-bubble">
+        <view class="triangle user-triangle"></view>
+        <text class="bubble-text">{{message.user_text}}</text>
+      </view>
+      <view class="avatar user-avatar-box">
+        <image class="avatar-icon" src="/images/icon_person.png" mode="aspectFit" />
+      </view>
+    </view>
+    <!-- AI 加载中 -->
+    <view class="msg-row ai-row" style="margin-top: 24rpx;">
+      <image class="avatar ai-avatar-img" src="/images/ai_avatar.png" mode="aspectFill" />
+      <view class="bubble ai-bubble loading-bubble">
+        <view class="dot-loading">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <text class="loading-text">正在思考...</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 正常消息 -->
+  <block wx:else>
+    <!-- ===== 用户消息区域（右侧） ===== -->
+    <block wx:if="{{message.user_text}}">
+      <!-- 用户语音条行（如有音频） -->
+      <view wx:if="{{message.user_audio_url}}" class="msg-row user-row">
+        <view class="bubble user-bubble">
+          <view class="triangle user-triangle"></view>
+          <audio-bar
+            src="{{message.user_audio_url}}"
+            duration="{{message.user_audio_duration || 0}}"
+            isUser="{{true}}"
+          />
+        </view>
+        <view class="avatar user-avatar-box">
+          <image class="avatar-icon" src="/images/icon_person.png" mode="aspectFit" />
+        </view>
+      </view>
+
+      <!-- 用户文字气泡行 -->
+      <view class="msg-row user-row" style="{{message.user_audio_url ? 'margin-top: 4rpx;' : ''}}">
+        <view class="bubble user-bubble">
+          <view wx:if="{{!message.user_audio_url}}" class="triangle user-triangle"></view>
+          <text class="bubble-text">{{message.user_text}}</text>
+        </view>
+        <!-- 有语音时头像占位对齐，没语音时显示头像 -->
+        <view wx:if="{{message.user_audio_url}}" class="avatar-placeholder"></view>
+        <view wx:else class="avatar user-avatar-box">
+          <image class="avatar-icon" src="/images/icon_person.png" mode="aspectFit" />
+        </view>
+      </view>
+    </block>
+
+    <!-- ===== AI 回复区域（左侧） ===== -->
+    <block wx:if="{{message.answer_text}}">
+      <!-- AI 语音条行：已有音频 -->
+      <view wx:if="{{message.answer_audio_url}}" class="msg-row ai-row" style="margin-top: {{message.user_text ? '24rpx' : '0'}};">
+        <image class="avatar ai-avatar-img" src="/images/ai_avatar.png" mode="aspectFill" />
+        <view class="bubble ai-bubble">
+          <view class="triangle ai-triangle"></view>
+          <audio-bar
+            src="{{message.answer_audio_url}}"
+            duration="{{message.answer_audio_duration || 0}}"
+            isUser="{{false}}"
+          />
+        </view>
+      </view>
+      <!-- AI 语音合成中 -->
+      <view wx:elif="{{message.audio_status === 'pending'}}" class="msg-row ai-row" style="margin-top: {{message.user_text ? '24rpx' : '0'}};">
+        <image class="avatar ai-avatar-img" src="/images/ai_avatar.png" mode="aspectFill" />
+        <view class="bubble ai-bubble loading-bubble">
+          <view class="dot-loading">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+          <text class="loading-text">语音合成中...</text>
+        </view>
+      </view>
+
+      <!-- AI 文字气泡行 -->
+      <view class="msg-row ai-row" style="margin-top: {{message.answer_audio_url ? '4rpx' : (message.user_text ? '24rpx' : '0')}};">
+        <!-- 有语音时头像占位，没语音时显示头像 -->
+        <view wx:if="{{message.answer_audio_url}}" class="avatar-placeholder"></view>
+        <image wx:else class="avatar ai-avatar-img" src="/images/ai_avatar.png" mode="aspectFill" />
+        <view class="bubble ai-bubble">
+          <view wx:if="{{!message.answer_audio_url}}" class="triangle ai-triangle"></view>
+          <text class="bubble-text">{{message.answer_text}}</text>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

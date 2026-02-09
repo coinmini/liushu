@@ -1,0 +1,70 @@
+<view class="chat-page">
+  <!-- 消息列表 -->
+  <scroll-view
+    class="msg-list"
+    scroll-y
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+  >
+    <!-- 空状态 -->
+    <view wx:if="{{messages.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/ai_avatar.png" mode="aspectFit" />
+      <text class="empty-text">按住下方按钮开始对话</text>
+    </view>
+
+    <!-- 消息列表 -->
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{index}}"
+    >
+      <message-bubble message="{{item}}" />
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 20rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar">
+    <!-- 语音/键盘切换图标 -->
+    <view class="mode-toggle" bindtap="toggleMode">
+      <image
+        class="toggle-icon"
+        src="{{isVoiceMode ? '/images/icon_keyboard.png' : '/images/icon_mic.png'}}"
+        mode="aspectFit"
+      />
+    </view>
+
+    <!-- 语音模式：按住说话 -->
+    <view wx:if="{{isVoiceMode}}" class="input-area">
+      <voice-btn
+        enabled="{{!isSending}}"
+        bind:recorded="onVoiceRecorded"
+      />
+    </view>
+
+    <!-- 文字模式：输入框 + 发送按钮 -->
+    <view wx:else class="input-area">
+      <input
+        class="text-input"
+        placeholder="输入消息..."
+        placeholder-class="placeholder"
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="onSendText"
+        confirm-type="send"
+        disabled="{{isSending}}"
+      />
+    </view>
+
+    <!-- 发送按钮（文字模式） -->
+    <view
+      wx:if="{{!isVoiceMode}}"
+      class="send-btn {{isSending ? 'disabled' : ''}}"
+      bindtap="onSendText"
+    >
+      <text>发送</text>
+    </view>
+  </view>
+</view>

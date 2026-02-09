@@ -1,0 +1,20 @@
+.voice-btn {
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  color: #333333;
+  user-select: none;
+}
+
+.voice-btn.recording {
+  background: #C9C9C9;
+}
+
+.voice-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

@@ -1,0 +1,21 @@
+<view class="login-page">
+  <!-- Logo 区域 -->
+  <view class="logo-section">
+    <image class="logo" src="/images/ai_avatar.png" mode="aspectFit" />
+    <text class="title">AI 语音助手</text>
+    <text class="subtitle">中医智能问答</text>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="btn-section">
+    <button
+      class="login-btn"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      bindtap="onLogin"
+    >
+      微信一键登录
+    </button>
+    <text class="tip">登录即表示同意使用协议</text>
+  </view>
+</view>

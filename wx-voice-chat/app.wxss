@@ -1,0 +1,23 @@
+/* 全局样式 — 主题变量来源于 Flutter app_theme.dart */
+page {
+  --chat-bg: #EDEDED;
+  --user-bubble: #95EC69;
+  --ai-bubble: #FFFFFF;
+  --input-bar-bg: #F7F7F7;
+  --input-border: #E0E0E0;
+  --teal: #2d8b8b;
+  --deep-navy: #1a2332;
+  --hint-text: #999999;
+  --text-primary: #333333;
+  --error-red: #e63946;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background-color: var(--chat-bg);
+  box-sizing: border-box;
+}
+
+view, text, image {
+  box-sizing: border-box;
+}
